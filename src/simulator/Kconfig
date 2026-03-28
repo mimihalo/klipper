@@ -19,7 +19,7 @@ config SERIAL
     default y
 
 config CLOCK_FREQ
-    int
+    int "Simulated clock frequency" if LOW_LEVEL_OPTIONS
     default 20000000
 
 endif
