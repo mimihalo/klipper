@@ -34,11 +34,13 @@ static struct {
  * Timespec helpers
  ****************************************************************/
 
+#include "generic/prescale.h" // LOGICAL_CLOCK_FREQ
+
 // Convert a 'struct timespec' to a counter value
 static inline uint32_t
 timespec_to_time(struct timespec ts)
 {
-    return ((ts.tv_sec - TimerInfo.start_sec) * CONFIG_CLOCK_FREQ
+    return ((ts.tv_sec - TimerInfo.start_sec) * LOGICAL_CLOCK_FREQ
             + ts.tv_nsec / NSECS_PER_TICK);
 }
 
@@ -76,7 +78,7 @@ timespec_read(void)
  * Timers
  ****************************************************************/
 
-DECL_CONSTANT("CLOCK_FREQ", CONFIG_CLOCK_FREQ);
+DECL_CONSTANT("CLOCK_FREQ", LOGICAL_CLOCK_FREQ);
 
 // Check if a given time has past
 int
@@ -93,7 +95,7 @@ timer_check_periodic(uint32_t *ts)
 uint32_t
 timer_from_us(uint32_t us)
 {
-    return us * (CONFIG_CLOCK_FREQ / 1000000);
+    return us * (LOGICAL_CLOCK_FREQ / 1000000);
 }
 
 // Return true if time1 is before time2.  Always use this function to

@@ -283,6 +283,21 @@ config CANBUS_FILTER
     bool
     default y if CANSERIAL
 
+# Clock prescale for high-frequency MCUs
+config CLOCK_PRESCALE_SHIFT
+    int "Clock prescale shift (0=none, 1=div2, 2=div4)" if LOW_LEVEL_OPTIONS
+    default 0
+    help
+        For MCUs with clock frequencies above 500MHz, set this to reduce
+        the logical clock frequency reported to the host. The hardware
+        timer value is right-shifted by this amount. A value of 1 divides
+        by 2, 2 divides by 4, etc.
+
+        This maintains compatibility with Klipper's 32-bit timer comparison
+        while supporting higher clock rates.
+
+        Most users should leave this at 0.
+
 # Stepper optimizations
 config INLINE_STEPPER_HACK
     # Enables gcc to inline stepper_event() into the main timer irq handler

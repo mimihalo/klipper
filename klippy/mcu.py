@@ -16,7 +16,7 @@ MIN_SCHEDULE_TIME = 0.100
 MAX_SCHEDULE_TICKS = (1<<31) - 1
 # Maximum time all MCUs can internally schedule into the future.
 # Directly caused by the limitation of MAX_SCHEDULE_TICKS.
-MAX_NOMINAL_DURATION = 3.0
+MAX_NOMINAL_DURATION = 2.0
 
 ######################################################################
 # Command transmit helper classes

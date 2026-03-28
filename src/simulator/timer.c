@@ -13,6 +13,8 @@
 #include "command.h" // DECL_CONSTANT
 #include "sched.h" // DECL_INIT
 
+#include "generic/prescale.h" // LOGICAL_CLOCK_FREQ
+
 // Helper function that returns the system time as a 32bit counter
 static uint32_t
 get_system_time(void)
@@ -20,7 +22,7 @@ get_system_time(void)
     struct timespec ts;
     clock_gettime(CLOCK_MONOTONIC, &ts);
     double t = (double)ts.tv_sec + (double)ts.tv_nsec * .000000001;
-    return (uint32_t)(t * CONFIG_CLOCK_FREQ);
+    return (uint32_t)(t * LOGICAL_CLOCK_FREQ);
 }
 
 

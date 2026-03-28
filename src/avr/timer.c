@@ -16,7 +16,8 @@
  * Low level timer code
  ****************************************************************/
 
-DECL_CONSTANT("CLOCK_FREQ", CONFIG_CLOCK_FREQ);
+#include "generic/prescale.h" // LOGICAL_CLOCK_FREQ
+DECL_CONSTANT("CLOCK_FREQ", LOGICAL_CLOCK_FREQ);
 
 // Return the number of clock ticks for a given number of microseconds
 uint32_t

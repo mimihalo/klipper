@@ -12,13 +12,14 @@
 #include "command.h" // shutdown
 #include "sched.h" // sched_timer_dispatch
 
-DECL_CONSTANT("CLOCK_FREQ", CONFIG_CLOCK_FREQ);
+#include "generic/prescale.h" // LOGICAL_CLOCK_FREQ
+DECL_CONSTANT("CLOCK_FREQ", LOGICAL_CLOCK_FREQ);
 
 // Return the number of clock ticks for a given number of microseconds
 uint32_t
 timer_from_us(uint32_t us)
 {
-    return us * (CONFIG_CLOCK_FREQ / 1000000);
+    return us * (LOGICAL_CLOCK_FREQ / 1000000);
 }
 
 // Return true if time1 is before time2.  Always use this function to
@@ -34,7 +35,7 @@ timer_is_before(uint32_t time1, uint32_t time2)
 static void
 timer_set_diff(uint32_t value)
 {
-    SysTick->LOAD = value;
+    SysTick->LOAD = value << CONFIG_CLOCK_PRESCALE_SHIFT;
     SysTick->VAL = 0;
     SysTick->LOAD = 0;
 }
@@ -43,7 +44,7 @@ timer_set_diff(uint32_t value)
 uint32_t
 timer_read_time(void)
 {
-    return DWT->CYCCNT;
+    return DWT->CYCCNT >> CONFIG_CLOCK_PRESCALE_SHIFT;
 }
 
 // Activate timer dispatch as soon as possible
@@ -73,17 +74,17 @@ udelay(uint32_t usecs)
 static uint_fast8_t
 timer_wrap_event(struct timer *t)
 {
-    t->waketime += 0xffffff;
+    t->waketime += (0xffffff >> CONFIG_CLOCK_PRESCALE_SHIFT);
     return SF_RESCHEDULE;
 }
 static struct timer wrap_timer = {
     .func = timer_wrap_event,
-    .waketime = 0xffffff,
+    .waketime = (0xffffff >> CONFIG_CLOCK_PRESCALE_SHIFT),
 };
 void
 timer_reset(void)
 {
-    if (timer_from_us(100000) <= 0xffffff)
+    if (timer_from_us(100000) <= (0xffffff >> CONFIG_CLOCK_PRESCALE_SHIFT))
         // Timer in sched.c already ensures SysTick wont overflow
         return;
     sched_add_timer(&wrap_timer);

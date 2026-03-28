@@ -11,13 +11,14 @@
 #include "command.h" // shutdown
 #include "sched.h" // sched_timer_dispatch
 
-DECL_CONSTANT("CLOCK_FREQ", CONFIG_CLOCK_FREQ);
+#include "generic/prescale.h" // LOGICAL_CLOCK_FREQ
+DECL_CONSTANT("CLOCK_FREQ", LOGICAL_CLOCK_FREQ);
 
 // Return the number of clock ticks for a given number of microseconds
 uint32_t
 timer_from_us(uint32_t us)
 {
-    return us * (CONFIG_CLOCK_FREQ / 1000000);
+    return us * (LOGICAL_CLOCK_FREQ / 1000000);
 }
 
 // Return true if time1 is before time2.  Always use this function to
